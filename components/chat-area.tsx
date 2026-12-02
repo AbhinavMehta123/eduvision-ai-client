@@ -13,7 +13,6 @@ import {
   GraduationCap,
   ArrowRight,
   Pencil,
-  Sparkles,
   Layers
 } from 'lucide-react';
 import { VisualCard } from './visual-card';
@@ -239,17 +238,17 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
   ];
 
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto px-2.5 sm:px-4 md:px-8 py-3 sm:py-5 bg-[#f7f7f8] min-w-0 max-w-full">
+    <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain max-md:no-scrollbar px-2.5 sm:px-4 md:px-8 py-3 sm:py-5 bg-[#f7f7f8] min-w-0 max-w-full">
       {/* Empty State / Welcome Screen */}
       {messages.length === 0 ? (
-        <div className="min-h-[70vh] flex flex-col items-center justify-center max-w-2xl mx-auto text-center py-4 sm:py-8 animate-in fade-in duration-300 px-2 min-w-0 w-full">
+        <div className="min-h-full flex flex-col items-center justify-center max-w-2xl mx-auto text-center py-2 sm:py-6 animate-in fade-in duration-300 px-1.5 sm:px-2 min-w-0 w-full">
           {/* Logo with Zero Sparkles */}
-          <EduVisionLogo size={56} className="mb-4" />
+          <EduVisionLogo size={48} className="mb-3 sm:mb-4" />
 
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-neutral-900 mb-2 tracking-tight">
+          <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-neutral-900 mb-1.5 sm:mb-2 tracking-tight">
             What would you like to learn today?
           </h2>
-          <p className="text-neutral-600 text-xs sm:text-sm mb-6 sm:mb-8 max-w-md px-2">
+          <p className="text-neutral-600 text-xs sm:text-sm mb-4 sm:mb-7 max-w-md px-1 sm:px-2 leading-relaxed">
             Ask any academic concept across computer science, mathematics, physics, biology, or engineering. Get visual diagrams, audio explanations, and instant quizzes.
           </p>
 
@@ -295,7 +294,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                 )}
 
                 <div
-                  className={`flex flex-col min-w-0 max-w-[94%] sm:max-w-[88%] md:max-w-[85%] rounded-2xl shadow-xs overflow-hidden ${
+                  className={`flex flex-col min-w-0 max-w-[calc(100%-2.5rem)] sm:max-w-[88%] md:max-w-[85%] rounded-2xl shadow-xs overflow-hidden ${
                     isUser
                       ? 'bg-emerald-600 text-white px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-tr-xs'
                       : 'bg-white text-neutral-900 p-3.5 sm:p-5 md:p-6 border border-neutral-200'
@@ -452,7 +451,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
 
           {/* ULTRA-PROFESSIONAL ACADEMIC REASONING LOADER */}
           {isLoading && (
-            <div className="flex gap-2.5 sm:gap-3.5 animate-in fade-in duration-300 min-w-0 w-full max-w-[94%] sm:max-w-[88%]">
+            <div className="flex gap-2 sm:gap-3.5 animate-in fade-in duration-300 min-w-0 w-full max-w-full sm:max-w-[88%]">
               {/* Glowing Orbital Avatar */}
               <div className="relative w-8 h-8 rounded-full bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm animate-glow">
                 <EduVisionLogo size={18} />
@@ -463,12 +462,12 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
               </div>
 
               {/* Shimmering Cognitive Canvas Card */}
-              <div className="bg-white/95 backdrop-blur-xs border border-emerald-500/25 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5 flex-1 min-w-0">
+              <div className="bg-white/95 backdrop-blur-xs border border-emerald-500/25 rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-3.5 flex-1 min-w-0">
                 {/* Status Bar with Neural Wave Equalizer & Timer */}
-                <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
-                  <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-2.5 min-w-0">
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
                     {/* Animated Neural Wave Equalizer */}
-                    <div className="flex items-center gap-0.5 h-3.5 px-1 py-0.5 rounded bg-emerald-50 border border-emerald-200">
+                    <div className="flex items-center gap-0.5 h-3.5 px-1 py-0.5 rounded bg-emerald-50 border border-emerald-200 shrink-0">
                       <span className="w-0.5 bg-emerald-600 rounded-full animate-wave-1"></span>
                       <span className="w-0.5 bg-emerald-600 rounded-full animate-wave-2"></span>
                       <span className="w-0.5 bg-emerald-600 rounded-full animate-wave-3"></span>
@@ -495,13 +494,14 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                 </div>
 
                 {/* Laser-scanned Vector Blueprint Wireframe */}
-                <div className="relative mt-2 h-16 rounded-xl border border-dashed border-emerald-300/80 bg-gradient-to-r from-emerald-50/40 via-teal-50/20 to-emerald-50/40 flex items-center justify-between px-4 overflow-hidden">
-                  <div className="flex items-center gap-2 text-xs font-medium text-emerald-800 z-10">
-                    <Layers className="w-4 h-4 text-emerald-600 animate-pulse" />
-                    <span>Synthesizing interactive concept diagram blueprint...</span>
+                <div className="relative mt-2 min-h-[3.25rem] py-2.5 px-3 sm:px-4 rounded-xl border border-dashed border-emerald-300/80 bg-gradient-to-r from-emerald-50/40 via-teal-50/20 to-emerald-50/40 flex items-center justify-between gap-2 overflow-hidden">
+                  <div className="flex items-center gap-2 text-[11px] sm:text-xs font-medium text-emerald-800 z-10 min-w-0 flex-1">
+                    <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 animate-pulse shrink-0" />
+                    <span className="truncate">Synthesizing interactive concept diagram...</span>
                   </div>
-                  <div className="text-[10px] text-emerald-700/80 font-mono font-bold bg-white/80 px-2 py-0.5 rounded border border-emerald-200 z-10">
-                    SVG Vector Engine
+                  <div className="text-[10px] text-emerald-700/90 font-mono font-bold bg-white/85 px-2 py-0.5 rounded border border-emerald-200 z-10 whitespace-nowrap shrink-0">
+                    <span className="sm:hidden">SVG Engine</span>
+                    <span className="hidden sm:inline">SVG Vector Engine</span>
                   </div>
 
                   {/* Scanning Laser Line */}

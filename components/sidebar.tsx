@@ -111,7 +111,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <aside
-        className={`fixed md:static inset-y-0 left-0 bg-[#f7f7f8] border-r border-[#e5e7eb] flex flex-col transition-all duration-300 z-50 ${
+        className={`fixed md:static inset-y-0 left-0 h-[100dvh] md:h-full bg-[#f7f7f8] border-r border-[#e5e7eb] flex flex-col transition-all duration-300 z-50 overflow-hidden ${
           isMobileOpen
             ? 'translate-x-0 w-72 sm:w-80 shadow-2xl'
             : '-translate-x-full md:translate-x-0'
@@ -248,7 +248,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
 
         {/* Sessions List with Centered Icons in Collapsed Mode & Inline Rename */}
-        <div className="flex-1 overflow-y-auto px-2 space-y-1 min-w-0">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain no-scrollbar px-2 space-y-1 min-w-0">
           {!isCollapsed && (
             <div className="px-2 pt-2 pb-1 text-[11px] font-bold tracking-wider text-neutral-500 uppercase flex items-center justify-between">
               <span>Recent Sessions</span>
@@ -329,12 +329,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         </div>
                       ) : (
                         <>
-                          <div className="flex-1 min-w-0 pr-12">
+                          <div className="flex-1 min-w-0 pr-14 md:pr-2 md:group-hover:pr-12">
                             <p className="truncate text-xs font-medium text-neutral-900">
                               {s.title || 'Academic Discussion'}
                             </p>
                           </div>
-                          <div className="opacity-0 group-hover:opacity-100 flex items-center gap-0.5 absolute right-2 transition-opacity">
+                          <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 flex items-center gap-0.5 absolute right-2 transition-opacity">
                             <button
                               onClick={(e) => handleStartEdit(e, s)}
                               title="Edit Chat Title"

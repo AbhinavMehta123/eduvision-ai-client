@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CheckCircle2, XCircle, Award, ArrowRight, RotateCcw, X, HelpCircle } from 'lucide-react';
 import api from '@/lib/api';
 
@@ -33,6 +33,18 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   const [score, setScore] = useState(0);
   const [weakAreas, setWeakAreas] = useState<string[]>([]);
   const [isFinished, setIsFinished] = useState(false);
+
+  // Reset quiz progress whenever a new quiz opens or questions update
+  useEffect(() => {
+    if (isOpen) {
+      setCurrentIndex(0);
+      setSelectedOption(null);
+      setIsAnswerSubmitted(false);
+      setScore(0);
+      setWeakAreas([]);
+      setIsFinished(false);
+    }
+  }, [isOpen, questions, topic]);
 
   if (!isOpen || !questions || questions.length === 0) return null;
 
@@ -82,17 +94,17 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-xl bg-white border border-neutral-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="w-full max-w-xl max-h-[92dvh] bg-white border border-neutral-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 bg-neutral-50">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-emerald-600" />
-            <h3 className="font-bold text-neutral-900 text-base">Practice Quiz: {topic}</h3>
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-neutral-200 bg-neutral-50 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <HelpCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+            <h3 className="font-bold text-neutral-900 text-sm sm:text-base truncate">Practice Quiz: {topic}</h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-200/60 transition-colors"
+            className="p-1.5 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-200/60 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -100,7 +112,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
 
         {/* Content */}
         {!isFinished ? (
-          <div className="p-6 flex flex-col">
+          <div className="p-4 sm:p-6 flex flex-col overflow-y-auto overscroll-y-contain">
             <div className="flex justify-between items-center text-xs text-neutral-500 mb-2 font-medium">
               <span>Question {currentIndex + 1} of {questions.length}</span>
               <span className="font-bold text-emerald-700">Score: {score}</span>
@@ -180,37 +192,37 @@ export const QuizModal: React.FC<QuizModalProps> = ({
           </div>
         ) : (
           /* Finished State */
-          <div className="p-8 text-center flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center mb-4">
-              <Award className="w-8 h-8 text-emerald-600" />
+          <div className="p-5 sm:p-8 text-center flex flex-col items-center overflow-y-auto overscroll-y-contain">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center mb-4 shrink-0">
+              <Award className="w-7 h-7 sm:w-8 sm:h-8 text-emerald-600" />
             </div>
-            <h4 className="text-2xl font-extrabold text-neutral-900 mb-2">Quiz Completed!</h4>
-            <p className="text-neutral-600 text-sm mb-6">
-              You scored <span className="font-bold text-neutral-900 text-lg">{score}</span> out of{' '}
-              <span className="font-bold text-neutral-900 text-lg">{questions.length}</span> ({Math.round((score / questions.length) * 100)}%)
+            <h4 className="text-xl sm:text-2xl font-extrabold text-neutral-900 mb-2">Quiz Completed!</h4>
+            <p className="text-neutral-600 text-xs sm:text-sm mb-5 sm:mb-6">
+              You scored <span className="font-bold text-neutral-900 text-base sm:text-lg">{score}</span> out of{' '}
+              <span className="font-bold text-neutral-900 text-base sm:text-lg">{questions.length}</span> ({Math.round((score / questions.length) * 100)}%)
             </p>
 
             {score === questions.length ? (
-              <p className="text-emerald-800 text-sm mb-6 bg-emerald-50 px-4 py-2.5 rounded-xl border border-emerald-200 font-medium">
+              <p className="text-emerald-800 text-xs sm:text-sm mb-5 sm:mb-6 bg-emerald-50 px-4 py-2.5 rounded-xl border border-emerald-200 font-medium">
                 Outstanding! You demonstrated complete conceptual mastery of {topic}!
               </p>
             ) : (
-              <p className="text-amber-800 text-sm mb-6 bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200 font-medium">
+              <p className="text-amber-800 text-xs sm:text-sm mb-5 sm:mb-6 bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200 font-medium">
                 Practice recorded in your Learning Profile. Review the topic explanations to strengthen concepts!
               </p>
             )}
 
-            <div className="flex gap-3 w-full">
+            <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full">
               <button
                 onClick={handleRestart}
-                className="flex-1 flex items-center justify-center gap-2 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-sm font-bold transition-colors border border-neutral-300"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 sm:py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-xs sm:text-sm font-bold transition-colors border border-neutral-300"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retry Quiz</span>
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition-colors shadow-md shadow-emerald-700/20"
+                className="flex-1 py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors shadow-md shadow-emerald-700/20"
               >
                 Continue Discussion
               </button>

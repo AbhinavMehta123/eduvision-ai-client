@@ -306,7 +306,7 @@ export default function HomePage() {
   const currentSession = sessions.find(s => s._id === activeSessionId);
 
   return (
-    <div className="flex h-screen w-full max-w-full overflow-hidden bg-[#f7f7f8]">
+    <div className="fixed inset-0 flex h-[100dvh] w-full max-w-full overflow-hidden overscroll-none bg-[#f7f7f8]">
       {/* Sidebar with Mobile Drawer support */}
       <Sidebar
         sessions={sessions}
@@ -322,20 +322,21 @@ export default function HomePage() {
       />
 
       {/* Main Window */}
-      <main className="flex-1 flex flex-col h-full min-w-0 max-w-full overflow-hidden relative bg-[#f7f7f8]">
-        {/* Top Header Horizontal Bar — Theme-matched (#f7f7f8) with clean borders */}
-        <header className="h-14 border-b border-[#e5e7eb] px-3 sm:px-6 flex items-center justify-between bg-white shrink-0 shadow-xs">
+      <main className="flex-1 flex flex-col h-full min-h-0 min-w-0 max-w-full overflow-hidden relative bg-[#f7f7f8]">
+        {/* Fixed Top Header Horizontal Bar */}
+        <header className="h-14 border-b border-[#e5e7eb] px-3 sm:px-6 flex items-center justify-between bg-white shrink-0 z-30 shadow-xs">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             {/* Hamburger button for mobile */}
             <button
               onClick={() => setIsMobileSidebarOpen(true)}
               className="md:hidden p-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 transition-colors shrink-0"
               title="Open Navigation"
+              aria-label="Open Navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 min-w-0 truncate">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               <h2 className="font-bold text-xs sm:text-sm text-neutral-900 truncate">
                 {currentSession?.title || 'New Learning Session'}
               </h2>
@@ -352,15 +353,15 @@ export default function HomePage() {
                 handleTriggerQuiz(currentSession?.title || 'Computer Science')
               }
               disabled={isQuizLoading}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs whitespace-nowrap"
             >
-              <GraduationCap className="w-3.5 h-3.5" />
+              <GraduationCap className="w-3.5 h-3.5 shrink-0" />
               <span>{isQuizLoading ? 'Generating...' : 'Take Quiz'}</span>
             </button>
           </div>
         </header>
 
-        {/* Message Feed Area */}
+        {/* Scrollable Message Feed Area */}
         <ChatArea
           messages={messages}
           isLoading={isLoading}
@@ -372,8 +373,8 @@ export default function HomePage() {
           onEditPrompt={(text) => setDraftPrompt(text)}
         />
 
-        {/* Anchored Bottom Input Container — Always 100% visible on mobile viewports */}
-        <div className="shrink-0 w-full bg-[#f7f7f8] z-20">
+        {/* Fixed Bottom Input Container — Always pinned above mobile keyboard / home indicator */}
+        <div className="shrink-0 w-full bg-[#f7f7f8] border-t border-neutral-200/60 md:border-t-0 pt-1.5 md:pt-0 pb-[env(safe-area-inset-bottom)] z-20">
           <ChatInput
             onSendMessage={(content, lang) => {
               setDraftPrompt('');

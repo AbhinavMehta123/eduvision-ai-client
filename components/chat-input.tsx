@@ -169,14 +169,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           value={input}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          placeholder={`Ask EduVision AI in ${currentLangObj.label} (e.g. 'Photosynthesis diagram')...`}
+          placeholder={`Ask EduVision AI in ${currentLangObj.label}...`}
           rows={1}
           style={{
             overflowY: 'hidden',
             scrollbarWidth: 'none',
             msOverflowStyle: 'none'
           }}
-          className="w-full pt-2.5 sm:pt-3 pb-1.5 px-3.5 sm:px-5 bg-transparent text-neutral-900 placeholder-neutral-500 text-xs sm:text-sm font-medium focus:outline-none resize-none leading-relaxed max-h-[140px] [&::-webkit-scrollbar]:hidden"
+          className="w-full pt-2.5 sm:pt-3 pb-1.5 px-3.5 sm:px-5 bg-transparent text-neutral-900 placeholder-neutral-500 text-base sm:text-sm font-medium focus:outline-none resize-none leading-relaxed max-h-[120px] sm:max-h-[140px] no-scrollbar"
         />
 
         <div className="flex items-center justify-between px-2.5 sm:px-3 pb-2 pt-0.5">

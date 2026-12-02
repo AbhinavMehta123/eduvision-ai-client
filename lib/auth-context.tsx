@@ -25,6 +25,7 @@ interface AuthContextType {
     adminPasskey?: string,
     gradeLevel?: string
   ) => Promise<User>;
+  elevateToFaculty: (adminPasskey: string) => Promise<User>;
   logout: () => void;
 }
 
@@ -132,6 +133,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return receivedUser;
   };
 
+  const elevateToFaculty = async (adminPasskey: string): Promise<User> => {
+    const res = await api.post('/auth/elevate-role', { adminPasskey });
+    const { token: receivedToken, user: receivedUser } = res.data;
+    saveSession(receivedToken, receivedUser);
+    return receivedUser;
+  };
+
   const logout = () => {
     clearSession();
     if (typeof window !== 'undefined') {
@@ -140,7 +148,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, isLoading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, token, isLoading, login, register, elevateToFaculty, logout }}>
       {children}
     </AuthContext.Provider>
   );

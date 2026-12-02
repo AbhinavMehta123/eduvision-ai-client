@@ -113,17 +113,17 @@ export const VisualCard: React.FC<VisualCardProps> = ({ visualData }) => {
           </div>
         </div>
 
-        {/* Diagram container - zero ugly scrollbars on mobile */}
+        {/* Diagram container - scales cleanly with zero unwanted scrollbars on mobile */}
         <div
           onClick={() => {
             setZoomScale(1);
             setIsZoomModalOpen(true);
           }}
-          className="p-2 sm:p-4 bg-neutral-50/50 flex items-center justify-center cursor-zoom-in max-w-full overflow-x-auto min-w-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="p-2 sm:p-4 bg-neutral-50/50 flex items-center justify-center cursor-zoom-in max-w-full overflow-hidden min-w-0"
           title="Click to zoom and inspect diagram"
         >
           <div
-            className="w-full max-w-[740px] transition-all flex justify-center"
+            className="w-full max-w-[740px] transition-all flex justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-w-full [&>svg]:block"
             dangerouslySetInnerHTML={{ __html: visualData.svg }}
           />
         </div>
@@ -142,7 +142,7 @@ export const VisualCard: React.FC<VisualCardProps> = ({ visualData }) => {
       {isZoomModalOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-neutral-950/80 backdrop-blur-sm animate-in fade-in duration-200">
           {/* Modal Header Controls */}
-          <div className="flex items-center justify-between px-4 py-3 bg-neutral-900 border-b border-neutral-800 text-white shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-neutral-900 border-b border-neutral-800 text-white shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">
